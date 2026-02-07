@@ -12,6 +12,7 @@ import {
 } from '@mantine/core';
 import { IconHeart, IconShoppingCart, IconEye } from '@tabler/icons-react';
 import { useCart } from '../../store/cartStore';
+import { getImageUrl } from '../../api/axios';
 import { useAuthStore } from '../../store/authStore';
 import { notifications } from '@mantine/notifications';
 
@@ -87,7 +88,7 @@ export default function ProductCard({ product }) {
             transition={{ duration: 0.6, ease: "easeOut" }}
           >
             <Image
-              src={product.images?.[0] || '/placeholder.jpg'}
+              src={getImageUrl(product.images?.[0]) || '/placeholder.jpg'}
               alt={product.name}
               h={300}
               fallbackSrc="https://placehold.co/400x400?text=Ürün"
